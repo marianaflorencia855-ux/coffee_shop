@@ -4,6 +4,10 @@ Aplicación web para anotarse en la lista de espera de la inauguración: registr
 
 Hecha con Node.js, Express, SQLite y HTML, CSS y JavaScript sin frameworks.
 
+
+<img width="638" height="549" alt="Captura de pantalla 2026-12-14 a las 12 09 05 p  m" src="https://github.com/user-attachments/assets/f4978bb0-18fe-4732-b58d-208e88992da9" />
+
+
 ## Cómo lanzarlo
 
 Necesitás [Node.js](https://nodejs.org/) 22.9 o superior y Git.
