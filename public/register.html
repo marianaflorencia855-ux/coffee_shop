@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Únete a la lista — Kōhi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="page-header">
+      <a class="logo" href="/">Kōhi<span class="logo-kanji" lang="ja" aria-hidden="true">珈琲</span></a>
+    </header>
+
+    <main class="card">
+      <section id="register-section">
+        <h1 class="card-title">Únete a la lista</h1>
+        <p class="card-subtitle">Reserva tu lugar para la inauguración.</p>
+
+        <p class="alert alert--error" id="form-alert" role="alert" data-testid="form-alert"></p>
+
+        <form id="register-form" novalidate>
+          <div class="field">
+            <label for="name">Nombre</label>
+            <input id="name" name="name" type="text" autocomplete="name" maxlength="60" required
+                   aria-describedby="name-error" data-testid="input-name">
+            <p class="field-error" id="name-error" data-testid="error-name"></p>
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required
+                   aria-describedby="email-error" data-testid="input-email">
+            <p class="field-error" id="email-error" data-testid="error-email"></p>
+          </div>
+
+          <div class="field">
+            <label for="password">Contraseña</label>
+            <input id="password" name="password" type="password" autocomplete="new-password" required
+                   aria-describedby="password-hint password-error" data-testid="input-password">
+            <p class="field-hint" id="password-hint">Mínimo 8 caracteres, con una mayúscula y un número.</p>
+            <p class="field-error" id="password-error" data-testid="error-password"></p>
+          </div>
+
+          <div class="field">
+            <label for="confirmPassword">Confirmar contraseña</label>
+            <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" required
+                   aria-describedby="confirmPassword-error" data-testid="input-confirm">
+            <p class="field-error" id="confirmPassword-error" data-testid="error-confirmPassword"></p>
+          </div>
+
+          <button class="btn btn-primary btn-block" type="submit" data-testid="submit">Unirme a la lista</button>
+        </form>
+
+        <p class="card-footer">¿Ya estás en la lista? <a href="/login.html">Inicia sesión</a></p>
+      </section>
+
+      <section class="success" id="success-section" hidden aria-live="polite" data-testid="register-success">
+        <svg class="success-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M15 24.5l6 6 12-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h1 class="card-title" id="success-title" tabindex="-1">¡Estás en la lista!</h1>
+        <p class="card-subtitle">Tu posición: <span class="visually-hidden" id="success-position-text"></span></p>
+        <span class="success-position" id="success-position" aria-hidden="true" data-testid="success-position"></span>
+        <a class="btn btn-primary btn-block" href="/dashboard.html" data-testid="go-dashboard">Ver mi panel</a>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/js/register.js"></script>
+</body>
+</html>

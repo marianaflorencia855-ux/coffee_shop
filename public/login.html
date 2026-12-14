@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iniciar sesión — Kōhi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="page-header">
+      <a class="logo" href="/">Kōhi<span class="logo-kanji" lang="ja" aria-hidden="true">珈琲</span></a>
+    </header>
+
+    <main class="card">
+      <h1 class="card-title">Bienvenido de nuevo</h1>
+      <p class="card-subtitle">Entra para ver tu lugar en la lista.</p>
+
+      <p class="alert alert--error" id="form-alert" role="alert" data-testid="form-alert"></p>
+
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required
+                 aria-describedby="email-error" data-testid="input-email">
+          <p class="field-error" id="email-error" data-testid="error-email"></p>
+        </div>
+
+        <div class="field">
+          <label for="password">Contraseña</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required
+                 aria-describedby="password-error" data-testid="input-password">
+          <p class="field-error" id="password-error" data-testid="error-password"></p>
+        </div>
+
+        <button class="btn btn-primary btn-block" type="submit" data-testid="submit">Entrar</button>
+      </form>
+
+      <p class="card-footer">¿Aún no estás en la lista? <a href="/register.html">Únete</a></p>
+    </main>
+  </div>
+
+  <script type="module" src="/js/login.js"></script>
+</body>
+</html>

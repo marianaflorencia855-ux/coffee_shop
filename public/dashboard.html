@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi panel — Kōhi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="page page--wide">
+    <header class="page-header">
+      <a class="logo" href="/">Kōhi<span class="logo-kanji" lang="ja" aria-hidden="true">珈琲</span></a>
+      <button class="link-button" type="button" id="logout" data-testid="logout">Cerrar sesión</button>
+    </header>
+
+    <p class="loading" id="loading">Preparando tu panel…</p>
+    <p class="alert alert--error" id="dashboard-alert" role="alert" data-testid="dashboard-alert"></p>
+
+    <main class="dashboard" id="dashboard" hidden>
+      <h1 class="greeting" data-testid="greeting">Hola, <span id="user-name"></span></h1>
+      <p class="greeting-sub">Gracias por esperar con nosotros. Te avisaremos antes de abrir.</p>
+
+      <div class="dashboard-grid">
+        <section class="card queue-card" aria-labelledby="queue-label">
+          <h2 class="label" id="queue-label">Tu lugar en la cola</h2>
+          <p class="position" data-testid="position">
+            Eres el <strong id="user-position"></strong> de <span id="total"></span>
+          </p>
+          <div class="progress" role="progressbar" id="progress"
+               aria-labelledby="queue-label" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar" id="progress-bar" data-testid="progress-bar"></div>
+          </div>
+          <p class="progress-caption" id="progress-caption" data-testid="progress-caption"></p>
+        </section>
+
+        <section class="card invite" aria-labelledby="invite-label">
+          <h2 class="label" id="invite-label">Tu invitación</h2>
+          <div class="qr" id="qr" data-testid="qr"></div>
+          <p class="qr-code" id="qr-code" data-testid="qr-code"></p>
+          <p class="qr-note">Muéstrala el día de la apertura.</p>
+        </section>
+      </div>
+
+      <p class="dashboard-meta" id="joined-at" data-testid="joined-at"></p>
+    </main>
+  </div>
+
+  <script type="module" src="/js/dashboard.js"></script>
+</body>
+</html>
